@@ -36,7 +36,7 @@ jobs:
       - name: Build RPM (.rpm) Package
         run: |
           sudo apt-get update && sudo apt-get install -y rpm
-          VERSION=$(git describe --tags --abbrev=0 2>/dev/null | sed 's/^v//' || echo "1.5.0")
+          VERSION=$(git describe --tags --abbrev=0 2>/dev/null | sed 's/^v//' || echo "1.5.1")
 
           mkdir -p build_rpm/usr/bin build_rpm/usr/lib/python3/site-packages/liquid_devil_rgb build_rpm/usr/lib/systemd/system build_rpm/usr/share/doc/liquid-devil-rgb build_rpm/usr/share/licenses/liquid-devil-rgb
           cp -r src/liquid_devil_rgb/* build_rpm/usr/lib/python3/site-packages/liquid_devil_rgb/
@@ -93,7 +93,7 @@ jobs:
       - name: Build Arch Linux (.pkg.tar.zst) Package
         run: |
           sudo apt-get update && sudo apt-get install -y libarchive-tools zstd
-          VERSION=$(git describe --tags --abbrev=0 2>/dev/null | sed 's/^v//' || echo "1.5.0")
+          VERSION=$(git describe --tags --abbrev=0 2>/dev/null | sed 's/^v//' || echo "1.5.1")
 
           mkdir -p build_arch/usr/bin build_arch/usr/lib/systemd/system build_arch/usr/share/doc/liquid-devil-rgb build_arch/usr/share/licenses/liquid-devil-rgb
           

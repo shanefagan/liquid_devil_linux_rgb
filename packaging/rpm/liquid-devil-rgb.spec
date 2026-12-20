@@ -1,5 +1,5 @@
 Name:           liquid-devil-rgb
-Version:        1.5.0
+Version:        1.5.1
 Release:        1%{?dist}
 Summary:        Linux I2C RGB Lighting Control for PowerColor Radeon RX 7900 XTX Liquid Devil
 
@@ -41,6 +41,12 @@ install -Dpm0644 systemd/liquid-devil-sync.service %{buildroot}%{_unitdir}/liqui
 %{_unitdir}/liquid-devil-sync.service
 
 %changelog
+* Sun Dec 20 2026 Shane Fagan <shane@performativenonsense.com> - 1.5.1-1
+- Security: default OpenRGB SDK server binding to 127.0.0.1 instead of 0.0.0.0 (#4)
+- Bump click to 8.5.1 (#5, #6)
+- Make smbus2 optional extra [smbus], require Python >=3.11, remove broken rust-clippy workflow, and harmonise packaging/docs/CI (#7, #8)
+- Align all fallback versions to 1.5.1
+
 * Sun Dec 20 2026 Shane Fagan <shane@performativenonsense.com> - 1.5.0-1
 - Sync spec version with v1.5.0 and migrate from deprecated %py3_build to %pyproject_* macros
 - Install liquid-devil-sync.service into %{_unitdir}
