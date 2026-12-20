@@ -21,7 +21,7 @@ def get_git_version() -> str:
         )
         return res.stdout.strip().lstrip("v")
     except Exception:
-        return "1.5.0"
+        return "1.5.1"
 
 def create_ar_archive(members: list[tuple[str, bytes]]) -> bytes:
     """Create a standard Unix ar archive containing (filename, data) tuples."""

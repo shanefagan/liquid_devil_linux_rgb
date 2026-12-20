@@ -36,17 +36,17 @@ Download the latest pre-built package for your distribution from the [Releases](
 
 **Arch Linux / CachyOS / Manjaro**:
 ```bash
-sudo pacman -U liquid-devil-rgb-1.0.0-1-any.pkg.tar.zst
+sudo pacman -U liquid-devil-rgb-1.5.1-1-any.pkg.tar.zst
 ```
 
 **Debian / Ubuntu / Mint / Pop!_OS**:
 ```bash
-sudo dpkg -i liquid-devil-rgb_1.0.0-1_all.deb
+sudo dpkg -i liquid-devil-rgb_1.5.1-1_all.deb
 ```
 
 **Fedora / RHEL**:
 ```bash
-sudo dnf install liquid-devil-rgb-1.0.0-1.noarch.rpm
+sudo dnf install liquid-devil-rgb-1.5.1-1.noarch.rpm
 ```
 
 ### 2. Universal Python Wheel (`.whl`)
