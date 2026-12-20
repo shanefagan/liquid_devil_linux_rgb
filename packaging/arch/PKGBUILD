@@ -1,7 +1,7 @@
 # Maintainer: Shane Fagan <shane@performativenonsense.com>
 
 pkgname=liquid-devil-rgb
-pkgver=0.9.1
+pkgver=1.5.0
 pkgrel=1
 pkgdesc="Linux I2C RGB Lighting Control for PowerColor Radeon RX 7900 XTX Liquid Devil"
 arch=('any')
@@ -13,7 +13,7 @@ source=()
 
 pkgver() {
   cd "$startdir/../.." 2>/dev/null || cd "$startdir"
-  git describe --tags --abbrev=0 2>/dev/null | sed 's/^v//' || echo "1.0.0"
+  git describe --tags --abbrev=0 2>/dev/null | sed 's/^v//' || echo "1.5.0"
 }
 
 build() {

@@ -1,0 +1,33 @@
+name: Feature Request
+description: Suggest a new effect, CLI option, protocol finding, or packaging improvement
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - I2C Hardware Control / Effects
+        - OpenRGB Sync Client / Server
+        - CLI Options & Commands
+        - Systemd Service
+        - Packaging / Installer
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: What lighting workflow or hardware feature are you looking for?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: How would you like `liquid-devil-rgb` to handle this?
+    validations:
+      required: true

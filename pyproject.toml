@@ -11,6 +11,7 @@ authors = [
     { name = "Shane Fagan", email = "shane@performativenonsense.com" }
 ]
 license = "MIT"
+requires-python = ">=3.11"
 classifiers = [
     "Development Status :: 5 - Production/Stable",
     "Environment :: Console",
@@ -22,15 +23,29 @@ classifiers = [
 keywords = ["gpu", "rgb", "powercolor", "liquid-devil", "rx7900xtx", "i2c", "linux"]
 dependencies = [
     "click>=8.0.0",
-    "smbus2>=0.4.0",
 ]
+
+[project.optional-dependencies]
+# Optional SMBus backend; cli.py falls back to stdlib ctypes/fcntl I2C_RDWR when absent.
+smbus = ["smbus2>=0.4.0"]
 
 [project.scripts]
 liquid-devil-rgb = "liquid_devil_rgb.cli:main"
 
+[dependency-groups]
+dev = ["ruff>=0.6.0"]
+
 [tool.hatch.version]
 source = "vcs"
-fallback-version = "1.0.0"
+fallback-version = "1.5.0"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/liquid_devil_rgb"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "B", "UP", "SIM"]
+ignore = ["E501"]

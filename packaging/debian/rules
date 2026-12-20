@@ -1,3 +1,7 @@
 #!/usr/bin/make -f
+# SPDX-License-Identifier: MIT
+
+export PYBUILD_NAME = liquid_devil_rgb
+
 %:
-	dh $@ --with python3 --buildsystem=pybuild
+	dh $@ --buildsystem=pybuild
