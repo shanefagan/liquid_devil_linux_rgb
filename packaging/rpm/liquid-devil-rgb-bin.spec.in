@@ -1,0 +1,23 @@
+Name:           liquid-devil-rgb
+Version:        @VERSION@
+Release:        1
+Summary:        Linux I2C RGB Lighting Control for PowerColor Radeon RX 7900 XTX Liquid Devil
+License:        MIT
+URL:            https://github.com/shanefagan/liquid_devil_linux_rgb
+BuildArch:      noarch
+Requires:       python3
+Requires:       python3-click
+Requires:       i2c-tools
+
+%description
+Reverse-engineered hardware protocol implementation for the PowerColor Radeon RX
+7900 XTX Liquid Devil V2 I2C RGB microcontroller (0x22). Includes OpenRGB SDK
+sync client for real-time PC lighting mirroring at 30 FPS.
+
+%files
+%license /usr/share/licenses/liquid-devil-rgb/LICENSE
+%doc /usr/share/doc/liquid-devil-rgb/README.md
+%doc /usr/share/doc/liquid-devil-rgb/PROTOCOL.md
+/usr/bin/liquid-devil-rgb
+/usr/lib/python3/site-packages/liquid_devil_rgb/
+/usr/lib/systemd/system/liquid-devil-sync.service

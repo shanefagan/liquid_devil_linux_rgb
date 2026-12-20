@@ -1,0 +1,12 @@
+pkgname = liquid-devil-rgb
+pkgver = @VERSION@-1
+pkgdesc = Linux I2C RGB Lighting Control for PowerColor Radeon RX 7900 XTX Liquid Devil
+url = https://github.com/shanefagan/liquid_devil_linux_rgb
+builddate = @BUILDDATE@
+packager = Shane Fagan <shane@performativenonsense.com>
+size = 45000
+arch = any
+license = MIT
+depend = python
+depend = python-click
+depend = i2c-tools

@@ -31,20 +31,7 @@ package() {
 
   cp -r src/liquid_devil_rgb "$site_dir/"
   
-  cat << 'EOF' > "$bin_dir/liquid-devil-rgb"
-#!/usr/bin/env python3
-import sys
-import glob
-
-for path in glob.glob("/usr/lib/python3*/site-packages") + glob.glob("/usr/lib/python3*/dist-packages"):
-    if path not in sys.path:
-        sys.path.insert(0, path)
-
-from liquid_devil_rgb.cli import main
-if __name__ == '__main__':
-    main()
-EOF
-  chmod +x "$bin_dir/liquid-devil-rgb"
+  install -Dm755 packaging/liquid-devil-rgb "$bin_dir/liquid-devil-rgb"
 
   install -Dm644 systemd/liquid-devil-sync.service "$service_dir/liquid-devil-sync.service"
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"

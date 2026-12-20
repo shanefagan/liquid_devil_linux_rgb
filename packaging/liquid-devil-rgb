@@ -1,0 +1,14 @@
+#!/usr/bin/env python3
+import glob
+import sys
+
+for path in glob.glob("/usr/lib/python3*/site-packages") + glob.glob(
+    "/usr/lib/python3*/dist-packages"
+):
+    if path not in sys.path:
+        sys.path.insert(0, path)
+
+if __name__ == "__main__":
+    from liquid_devil_rgb.cli import main
+
+    main()

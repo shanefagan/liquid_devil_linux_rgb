@@ -11,7 +11,10 @@ import subprocess
 import tarfile
 
 def get_git_version() -> str:
-    """Dynamically get package version from git tags or fallback."""
+    """Dynamically get package version from VERSION env, git tags, or sentinel fallback."""
+    env_ver = os.environ.get("VERSION", "").strip().lstrip("v")
+    if env_ver:
+        return env_ver
     try:
         res = subprocess.run(
             ["git", "describe", "--tags", "--abbrev=0"],
@@ -67,18 +70,9 @@ Description: Linux I2C RGB Control for PowerColor Radeon RX 7900 XTX Liquid Devi
 
     data_buf = io.BytesIO()
     with tarfile.open(fileobj=data_buf, mode="w:xz") as tar:
-        cli_launcher = """#!/usr/bin/env python3
-import sys
-import glob
-
-for path in glob.glob("/usr/lib/python3*/site-packages") + glob.glob("/usr/lib/python3*/dist-packages"):
-    if path not in sys.path:
-        sys.path.insert(0, path)
-
-from liquid_devil_rgb.cli import main
-if __name__ == '__main__':
-    main()
-""".encode("utf-8")
+        launcher_path = os.path.join(repo_root, "packaging", "liquid-devil-rgb")
+        with open(launcher_path, "rb") as f:
+            cli_launcher = f.read()
 
         ti = tarfile.TarInfo("./usr/bin/liquid-devil-rgb")
         ti.size = len(cli_launcher)
