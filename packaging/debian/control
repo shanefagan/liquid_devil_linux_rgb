@@ -2,9 +2,17 @@ Source: liquid-devil-rgb
 Section: utils
 Priority: optional
 Maintainer: Shane Fagan <shane@performativenonsense.com>
-Build-Depends: debhelper-compat (= 13), python3-all, python3-setuptools
-Standards-Version: 4.6.2
+Build-Depends: debhelper-compat (= 13),
+               dh-sequence-python3,
+               pybuild-plugin-pyproject,
+               python3-all,
+               python3-hatchling,
+               python3-hatch-vcs
+Standards-Version: 4.7.2
 Homepage: https://github.com/shanefagan/liquid_devil_linux_rgb
+Vcs-Browser: https://github.com/shanefagan/liquid_devil_linux_rgb
+Vcs-Git: https://github.com/shanefagan/liquid_devil_linux_rgb.git
+Rules-Requires-Root: no
 
 Package: liquid-devil-rgb
 Architecture: all

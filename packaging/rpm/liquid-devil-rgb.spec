@@ -1,17 +1,20 @@
 Name:           liquid-devil-rgb
-Version:        1.0.0
+Version:        1.5.0
 Release:        1%{?dist}
 Summary:        Linux I2C RGB Lighting Control for PowerColor Radeon RX 7900 XTX Liquid Devil
 
 License:        MIT
 URL:            https://github.com/shanefagan/liquid_devil_linux_rgb
-Source0:        %{name}-%{version}.tar.gz
+Source0:        %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
 
 BuildArch:      noarch
 BuildRequires:  python3-devel
+BuildRequires:  pyproject-rpm-macros
 BuildRequires:  python3-hatchling
+BuildRequires:  python3-hatch-vcs
+BuildRequires:  systemd-rpm-macros
 Requires:       python3
-Requires:       python3-click
+Requires:       python3dist(click)
 Requires:       i2c-tools
 
 %description
@@ -20,21 +23,27 @@ Reverse-engineered hardware protocol implementation for the PowerColor Radeon RX
 sync client for real-time PC lighting mirroring at 30 FPS.
 
 %prep
-%autosetup
+%autosetup -n liquid_devil_linux_rgb-%{version}
 
 %build
-%py3_build
+export SETUPTOOLS_SCM_PRETEND_VERSION=%{version}
+%pyproject_wheel
 
 %install
-%py3_install
+%pyproject_install
+%pyproject_save_files liquid_devil_rgb
+install -Dpm0644 systemd/liquid-devil-sync.service %{buildroot}%{_unitdir}/liquid-devil-sync.service
 
-%files
+%files -f %{pyproject_files}
 %license LICENSE
 %doc README.md PROTOCOL.md
 %{_bindir}/liquid-devil-rgb
-%{python3_sitelib}/liquid_devil_rgb/
-%{python3_sitelib}/liquid_devil_rgb-*.egg-info/
+%{_unitdir}/liquid-devil-sync.service
 
 %changelog
+* Sun Dec 20 2026 Shane Fagan <shane@performativenonsense.com> - 1.5.0-1
+- Sync spec version with v1.5.0 and migrate from deprecated %py3_build to %pyproject_* macros
+- Install liquid-devil-sync.service into %{_unitdir}
+
 * Thu Aug 06 2026 Shane Fagan <shane@performativenonsense.com> - 1.0.0-1
 - Initial RPM release
